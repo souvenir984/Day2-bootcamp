@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time based Background (user Input)</title>
+    <style>
+        body {
+            background-image: url(clock1.jpg);
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+            transition: background-image 0.5s ease;
+        }
+        input, button {
+            padding: 8px;
+            margin: 10px 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Enter time to change background</h1>
+    <input type="time" id="timeInput">
+    <button onclick="changeBackground()">Set Background</button>
+    <script>
+        function changeBackground() {
+            const timeValue = document.getElementById('timeInput').value;
+            if (!timeValue) {
+                alert('Please enter a time');
+                return;
+            }
+            const hours = parseInt(timeValue.split(':')[0], 10);
+            let backgroundImage = '';
+            if (hours >= 6 && hours < 12) {
+                backgroundImage = 'morng.jpg';
+            } else if (hours >= 12 && hours < 19) {
+                backgroundImage = 'evening.jpg';
+            } else {
+                backgroundImage = 'night.jpg';
+            }
+            document.body.style.backgroundImage = `url('${backgroundImage}')`;
+        }
+    </script>
+</body>
+</html>
